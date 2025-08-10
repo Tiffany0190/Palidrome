@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palindrome Checker</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="1-1 Assignment.html">
+    <link rel="stylesheet" href="game.html">
+</head>
+<body>
+   <header>
+    <a href="Palindrome.html">Palindrome</a>
+   </header> 
+
+   <main>
+<!-- basics of setting up the form.so that when the form is submitted we will check if the word is the same forward and backwards -->
+        <form name="frmPalindrome" id="frmPalindrome" onsubmit="checkPalindrome(event);">
+            <label for="txtWord">Enter a word or prhrase</label>
+            <input type="text" id="txtWord" name="txtWord"><br>
+            <input type="submit" value="Check Word">
+        </form>
+        <div id="divPalinResults"></div>
+   </main>
+
+   <!-- TODO move the js code to a .js file -->
+    <script>
+        // function to handle the user input of the word
+        function checkPalindrome(event){
+            // prvent the form from submitting
+            event.preventDefault();
+
+            // creat a shortcut to the txtWord user input
+            let userInput = document.getElementById("txtWord").value;
+
+            // create short cut to the out put div
+            let divPalinResults = document.getElementById("divPalinResults");
+
+
+            console.log("userInput=" + userInput);
+
+            // set up variable to hold if the word is a palidrome or not
+            let isPalin = isPalindrome(userInput);
+
+            //this is equivalent to isPlain == true
+            if (isPalin){
+                divPalinResults.textContent = userInput + "is a palindrome!";
+            } 
+            // this is not a palindrom
+            else{
+                 divPalinResults.textContent = userInput + "is not a palindrome!";
+             }
+        }
+
+        // function to see if the string is a palidrome
+        // stringToTest is what the user entered
+        function isPalindrome(stringToTest){
+            // convert the string to test to lowercase because i think its a better user experience
+            // set up a variable to reverse the contents of and set it to the original string
+            let stringToReverse = stringToTest.toLowerCase();
+            
+            //convert the string  to take "Rae" convert to an array where each lestter is is in its own slot
+            // reverse the contents of our new array so now we have "e" "a" "R"
+            // join the array so it becomes a string again- "eaR"
+            stringToReverse = stringToReverse.split("").reverse().join("");
+            
+            // compare the original string to the backwards string
+            // you cause either == or === 
+            if (stringToTest == stringToReverse){
+                // return true to the calling code
+                return true;
+            }
+
+            // as a default , return false
+            return false;
+         }
+
+         //console.log("radar=" + isPalindrome("radar"));
+         //console.log("test=" + isPalindrome("tes"));
+         //console.log("Mom=" + isPalindrome("Mom"));
+
+         // this is testing if Mom == moM - js is case sensative so these values do not match
+    </script>
+</body>
+</html>
